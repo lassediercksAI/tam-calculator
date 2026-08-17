@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App Cost Calculator — Companies</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: #f6f9fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            padding: 32px;
+            max-width: 580px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 4px;
+            color: #0b1a2e;
+        }
+        .subhead {
+            color: #4a5a6e;
+            font-size: 14px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 14px;
+        }
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4338ca;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-left: 6px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+        .input-group label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1f2a3a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .input-group label span {
+            font-weight: 400;
+            color: #6b7a8e;
+            font-size: 12px;
+        }
+        .input-group input {
+            padding: 10px 14px;
+            border: 1px solid #d0d7e2;
+            border-radius: 12px;
+            font-size: 15px;
+            background: #fafcff;
+            transition: 0.15s;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+        .input-group input[type="range"] {
+            padding: 0;
+            border: none;
+            background: transparent;
+            accent-color: #2563eb;
+            margin-top: 4px;
+        }
+        .inline-hint {
+            font-size: 12px;
+            color: #6b7f96;
+            margin-top: 2px;
+            padding-left: 2px;
+        }
+        .result-box {
+            background: #f0f5fe;
+            border-radius: 16px;
+            padding: 18px 22px;
+            margin: 20px 0 18px;
+        }
+        .result-box .big {
+            font-size: 36px;
+            font-weight: 700;
+            color: #0b1a2e;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+        .result-box .big small {
+            font-size: 18px;
+            font-weight: 500;
+            color: #3b5a7a;
+            margin-left: 4px;
+        }
+        .result-box .desc {
+            color: #2b4a6e;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 6px;
+        }
+        .stat-item {
+            background: #f8fafd;
+            border-radius: 14px;
+            padding: 11px 14px;
+            border: 1px solid #e4eaf2;
+        }
+        .stat-item .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #5f7288;
+            font-weight: 600;
+        }
+        .stat-item .value {
+            font-size: 17px;
+            font-weight: 600;
+            color: #0b1a2e;
+            margin-top: 2px;
+        }
+        .stat-item .value .currency {
+            font-size: 12px;
+            font-weight: 400;
+            color: #5f7288;
+        }
+        .stat-item .value .period {
+            font-size: 11px;
+            font-weight: 400;
+            color: #6b7f96;
+            margin-left: 2px;
+        }
+        .footnote {
+            font-size: 12px;
+            color: #6b7f96;
+            border-top: 1px solid #e9edf2;
+            padding-top: 14px;
+            margin-top: 8px;
+            text-align: center;
+        }
+        .slider-row {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+        .slider-row input {
+            flex: 1;
+        }
+        .slider-row .val {
+            font-weight: 600;
+            min-width: 64px;
+            text-align: right;
+            color: #0b1a2e;
+        }
+        .divider {
+            border-top: 1px dashed #dce2ea;
+            margin: 18px 0 16px;
+        }
+        .pill {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .toggle-group {
+            display: flex;
+            gap: 6px;
+            background: #f1f4f9;
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+        .toggle-group button {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            background: transparent;
+            color: #5f7288;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .toggle-group button.active {
+            background: white;
+            color: #0b1a2e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .toggle-group button:hover {
+            color: #0b1a2e;
+        }
+        .revenue-highlight {
+            background: #d1e0ff;
+            border-radius: 4px;
+            padding: 0 4px;
+            font-weight: 600;
+            color: #1a4b8c;
+        }
+        @media (max-width: 480px) {
+            .card { padding: 20px; }
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="app">
+    <h1>🏢 App TAM Penetration <span class="badge">B2B</span></h1>
+    <div class="subhead">
+        Germany · <strong id="displayCompanies">402,800</strong> companies · <strong id="displayAvg">3</strong> apprentices each = <strong id="displayTotalApps">1,208,400</strong> apprentices
+    </div>
+
+    <!-- ---- PERIOD TOGGLE ---- -->
+    <div class="toggle-group" id="periodToggle">
+        <button class="active" data-period="monthly">📆 Monthly</button>
+        <button data-period="annual">📈 Annual</button>
+    </div>
+
+    <!-- ---- COMPANY LAYER ---- -->
+    <div class="input-group">
+        <label>Companies in market (TAM) <span>🏢</span></label>
+        <input type="number" id="companiesInput" value="402800" step="1000" />
+    </div>
+
+    <div class="input-group">
+        <label>Avg. apprentices per company <span>👨‍🎓</span></label>
+        <input type="number" id="avgPerCompanyInput" value="3" step="0.5" min="0.5" />
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ---- PRICING (per company) ---- -->
+    <div class="input-group">
+        <label>Price <strong>per company</strong> <span id="pricePeriodLabel">/ month</span></label>
+        <input type="number" id="pricePerCompanyInput" value="15" step="1" min="1" />
+        <div class="inline-hint">€5/apprentice × 3 apprentices = <strong id="priceHint">€15</strong> / company</div>
+    </div>
+
+    <!-- ---- COSTS ---- -->
+    <div class="input-group">
+        <label>Development cost <span id="devPeriodLabel">/ month</span></label>
+        <input type="number" id="devInput" value="25000" step="1000" />
+    </div>
+
+    <div class="input-group">
+        <label>Maintenance cost <span id="maintPeriodLabel">/ month</span></label>
+        <input type="number" id="maintInput" value="5000" step="1000" />
+    </div>
+
+    <!-- ---- PENETRATION SLIDER (company %) ---- -->
+    <div class="input-group" style="margin-top: 10px;">
+        <label>Company penetration <span>% of companies</span></label>
+        <div class="slider-row">
+            <input type="range" id="penSlider" min="0.01" max="10" step="0.01" value="0.50" />
+            <span class="val" id="sliderVal">0.50%</span>
+        </div>
+        <div class="inline-hint">↳ <span id="sliderCompanies">2,014</span> companies · <span id="sliderApprentices">6,042</span> apprentices</div>
+    </div>
+
+    <!-- ---- RESULTS ---- -->
+    <div class="result-box" id="resultBox">
+        <div>
+            <span class="big" id="neededPct">0.50</span><small>%</small>
+            <span style="font-size:14px;font-weight:400;color:#3b5a7a;margin-left:6px;">of companies</span>
+        </div>
+        <div class="desc">needed to cover <strong id="totalCostLabel">€30,000</strong> <span id="costPeriodLabel">/ month</span></div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <div class="label">Companies needed</div>
+            <div class="value" id="neededCompanies">2,014</div>
+        </div>
+        <div class="stat-item">
+            <div class="label">Apprentices reached</div>
+            <div class="value" id="neededApprentices">6,042</div>
+        </div>
+        <div class="stat-item">
+            <div class="label">Total cost</div>
+            <div class="value" id="totalCost">€30,000 <span class="period" id="costStatPeriod">/ mo</span></div>
+        </div>
+        <div class="stat-item">
+            <div class="label">Revenue at <span id="sliderPctLabel">0.50%</span> penetration</div>
+            <div class="value" id="sliderRevenue">€30,210 <span class="period" id="revenueStatPeriod">/ mo</span></div>
+        </div>
+    </div>
+
+    <div class="footnote" id="breakevenNote">
+        ✅ At 0.50% company penetration you cover costs
+    </div>
+</div>
+
+<script>
+    (function() {
+        // DOM refs
+        const companiesInput = document.getElementById('companiesInput');
+        const avgPerCompanyInput = document.getElementById('avgPerCompanyInput');
+        const pricePerCompanyInput = document.getElementById('pricePerCompanyInput');
+        const devInput = document.getElementById('devInput');
+        const maintInput = document.getElementById('maintInput');
+        const penSlider = document.getElementById('penSlider');
+        const sliderVal = document.getElementById('sliderVal');
+
+        const displayCompanies = document.getElementById('displayCompanies');
+        const displayAvg = document.getElementById('displayAvg');
+        const displayTotalApps = document.getElementById('displayTotalApps');
+        const priceHint = document.getElementById('priceHint');
+        const sliderCompanies = document.getElementById('sliderCompanies');
+        const sliderApprentices = document.getElementById('sliderApprentices');
+        const sliderPctLabel = document.getElementById('sliderPctLabel');
+
+        const neededPct = document.getElementById('neededPct');
+        const totalCostLabel = document.getElementById('totalCostLabel');
+        const costPeriodLabel = document.getElementById('costPeriodLabel');
+        const neededCompanies = document.getElementById('neededCompanies');
+        const neededApprentices = document.getElementById('neededApprentices');
+        const totalCost = document.getElementById('totalCost');
+        const costStatPeriod = document.getElementById('costStatPeriod');
+        const sliderRevenue = document.getElementById('sliderRevenue');
+        const revenueStatPeriod = document.getElementById('revenueStatPeriod');
+        const breakevenNote = document.getElementById('breakevenNote');
+
+        const pricePeriodLabel = document.getElementById('pricePeriodLabel');
+        const devPeriodLabel = document.getElementById('devPeriodLabel');
+        const maintPeriodLabel = document.getElementById('maintPeriodLabel');
+
+        let period = 'monthly'; // 'monthly' or 'annual'
+
+        function fmt(n) {
+            return Math.round(n).toLocaleString('en-US');
+        }
+
+        function fmtCurrency(n) {
+            return '€' + fmt(n);
+        }
+
+        function getPeriodMultiplier() {
+            return period === 'monthly' ? 1 : 12;
+        }
+
+        function getPeriodLabel(short = false) {
+            if (period === 'monthly') return short ? '/ mo' : '/ month';
+            return short ? '/ yr' : '/ year';
+        }
+
+        function compute() {
+            // 1. Read inputs
+            let companies = parseFloat(companiesInput.value) || 0;
+            let avgPerCompany = parseFloat(avgPerCompanyInput.value) || 0;
+            let pricePerCompany = parseFloat(pricePerCompanyInput.value) || 0;
+            let dev = parseFloat(devInput.value) || 0;
+            let maint = parseFloat(maintInput.value) || 0;
+            let sliderPct = parseFloat(penSlider.value) || 0;
+
+            const mult = getPeriodMultiplier();
+
+            // Scale costs and price by period
+            const scaledDev = dev * mult;
+            const scaledMaint = maint * mult;
+            const scaledPrice = pricePerCompany * mult;
+
+            if (companies < 0) companies = 0;
+            if (avgPerCompany < 0) avgPerCompany = 0;
+            if (scaledPrice < 0) scaledPrice = 0;
+
+            // 2. Derived
+            const totalApprentices = companies * avgPerCompany;
+            const totalMonthlyCost = scaledDev + scaledMaint;
+            const maxMonthlyRevenue = companies * scaledPrice;
+
+            // 3. Break-even (as fraction of companies)
+            let neededFraction = 0;
+            let neededPercent = 0;
+            let neededCompanyCount = 0;
+            let neededApprenticeCount = 0;
+            let isValid = (companies > 0 && scaledPrice > 0);
+
+            if (isValid) {
+                neededFraction = totalMonthlyCost / (companies * scaledPrice);
+                neededPercent = neededFraction * 100;
+                neededCompanyCount = neededFraction * companies;
+                neededApprenticeCount = neededCompanyCount * avgPerCompany;
+            }
+
+            // 4. Slider values
+            const sliderFraction = sliderPct / 100;
+            const sliderCompanyCount = sliderFraction * companies;
+            const sliderApprenticeCount = sliderCompanyCount * avgPerCompany;
+            const sliderRevenueVal = sliderCompanyCount * scaledPrice;
+
+            const meetsBreakEven = (sliderRevenueVal >= totalMonthlyCost - 0.001) && totalMonthlyCost > 0;
+
+            // ---- UPDATE UI ----
+
+            // Update period labels
+            const periodLabel = getPeriodLabel();
+            const periodLabelShort = getPeriodLabel(true);
+            pricePeriodLabel.textContent = periodLabel;
+            devPeriodLabel.textContent = periodLabel;
+            maintPeriodLabel.textContent = periodLabel;
+            costPeriodLabel.textContent = periodLabel;
+            costStatPeriod.textContent = periodLabelShort;
+            revenueStatPeriod.textContent = periodLabelShort;
+
+            // Derived displays
+            displayCompanies.textContent = fmt(companies);
+            displayAvg.textContent = avgPerCompany.toFixed(1);
+            displayTotalApps.textContent = fmt(totalApprentices);
+            priceHint.textContent = `€${(pricePerCompany * mult).toFixed(2)}`;
+
+            // Slider labels
+            sliderVal.textContent = sliderPct.toFixed(2) + '%';
+            sliderCompanies.textContent = fmt(sliderCompanyCount);
+            sliderApprentices.textContent = fmt(sliderApprenticeCount);
+            sliderPctLabel.textContent = sliderPct.toFixed(2) + '%';
+
+            // Main result
+            if (!isValid || totalMonthlyCost === 0) {
+                neededPct.textContent = '0.00';
+                totalCostLabel.textContent = '€0';
+                neededCompanies.textContent = '0';
+                neededApprentices.textContent = '0';
+                totalCost.innerHTML = '€0 <span class="period">' + periodLabelShort + '</span>';
+                sliderRevenue.innerHTML = '€0 <span class="period">' + periodLabelShort + '</span>';
+                breakevenNote.textContent = '⚡ Enter valid numbers (companies > 0, price > 0)';
+            } else {
+                neededPct.textContent = neededPercent.toFixed(2);
+                totalCostLabel.textContent = fmtCurrency(totalMonthlyCost);
+                neededCompanies.textContent = fmt(neededCompanyCount);
+                neededApprentices.textContent = fmt(neededApprenticeCount);
+                totalCost.innerHTML = fmtCurrency(totalMonthlyCost) + ' <span class="period">' + periodLabelShort + '</span>';
+                sliderRevenue.innerHTML = fmtCurrency(sliderRevenueVal) + ' <span class="period">' + periodLabelShort + '</span>';
+
+                if (meetsBreakEven) {
+                    breakevenNote.textContent = `✅ At ${sliderPct.toFixed(2)}% company penetration you cover costs (revenue = ${fmtCurrency(sliderRevenueVal)} ${periodLabelShort})`;
+                } else {
+                    const shortfall = totalMonthlyCost - sliderRevenueVal;
+                    breakevenNote.textContent = `⚠️ Need ${neededPercent.toFixed(2)}% of companies · at ${sliderPct.toFixed(2)}% you're ${fmtCurrency(shortfall)} short`;
+                }
+            }
+        }
+
+        // Period toggle
+        document.querySelectorAll('#periodToggle button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('#periodToggle button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                period = this.dataset.period;
+                compute();
+            });
+        });
+
+        // Wire up all inputs
+        const inputs = [
+            companiesInput,
+            avgPerCompanyInput,
+            pricePerCompanyInput,
+            devInput,
+            maintInput,
+            penSlider
+        ];
+        inputs.forEach(el => {
+            el.addEventListener('input', compute);
+            el.addEventListener('change', compute);
+        });
+
+        // Slider label update on drag
+        penSlider.addEventListener('input', function() {
+            sliderVal.textContent = parseFloat(this.value).toFixed(2) + '%';
+            compute();
+        });
+
+        compute();
+    })();
+</script>
+</body>
+</html>
