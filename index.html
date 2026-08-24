@@ -311,6 +311,10 @@
             <div class="label">Revenue at <span id="sliderPctLabel">0.50%</span> penetration</div>
             <div class="value" id="sliderRevenue">€30,210 <span class="period" id="revenueStatPeriod">/ mo</span></div>
         </div>
+        <div class="stat-item" style="grid-column: 1 / -1; background: #eef2ff; border-color: #c7d2fe;">
+            <div class="label" style="color: #4338ca;">ARR at <span id="arrPctLabel">0.50%</span> penetration</div>
+            <div class="value" style="font-size: 22px; color: #1e1b4b;" id="arrValue">€362,520 <span class="currency">/ year</span></div>
+        </div>
     </div>
 
     <div class="footnote" id="breakevenNote">
@@ -346,6 +350,8 @@
         const costStatPeriod = document.getElementById('costStatPeriod');
         const sliderRevenue = document.getElementById('sliderRevenue');
         const revenueStatPeriod = document.getElementById('revenueStatPeriod');
+        const arrValue = document.getElementById('arrValue');
+        const arrPctLabel = document.getElementById('arrPctLabel');
         const breakevenNote = document.getElementById('breakevenNote');
 
         const pricePeriodLabel = document.getElementById('pricePeriodLabel');
@@ -418,6 +424,9 @@
 
             const meetsBreakEven = (sliderRevenueVal >= totalMonthlyCost - 0.001) && totalMonthlyCost > 0;
 
+            // ARR always annual: base monthly price × 12 × slider companies
+            const arr = sliderCompanyCount * pricePerCompany * 12;
+
             // ---- UPDATE UI ----
 
             // Update period labels
@@ -443,6 +452,10 @@
             sliderPctLabel.textContent = sliderPct.toFixed(2) + '%';
 
             // Main result
+            // Update ARR label always
+            arrPctLabel.textContent = sliderPct.toFixed(2) + '%';
+            arrValue.innerHTML = fmtCurrency(arr) + ' <span class="currency">/ year</span>';
+
             if (!isValid || totalMonthlyCost === 0) {
                 neededPct.textContent = '0.00';
                 totalCostLabel.textContent = '€0';
