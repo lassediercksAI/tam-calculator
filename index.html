@@ -170,86 +170,6 @@
             margin-top: 8px;
             text-align: center;
         }
-        .sam-section {
-            margin-top: 24px;
-            border-top: 2px dashed #d0d7e2;
-            padding-top: 20px;
-        }
-        .sam-heading {
-            font-size: 13px;
-            font-weight: 700;
-            color: #0b1a2e;
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .sam-heading .badge-green {
-            background: #dcfce7;
-            color: #166534;
-            font-size: 10px;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 20px;
-        }
-        .sam-sub {
-            font-size: 12px;
-            color: #6b7f96;
-            margin-bottom: 14px;
-            line-height: 1.5;
-        }
-        .sam-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .sam-stat {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 12px;
-            padding: 10px 13px;
-        }
-        .sam-stat .label {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            color: #15803d;
-            font-weight: 600;
-        }
-        .sam-stat .value {
-            font-size: 16px;
-            font-weight: 600;
-            color: #0b1a2e;
-            margin-top: 2px;
-        }
-        .sam-stat.full { grid-column: 1 / -1; }
-        .goldilocks-box {
-            background: #fefce8;
-            border: 1px solid #fde68a;
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 12px;
-            color: #78350f;
-            line-height: 1.6;
-            margin-top: 10px;
-        }
-        .goldilocks-box strong { color: #92400e; }
-        .goldilocks-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-top: 8px;
-        }
-        .goldilocks-tags span {
-            background: #fef3c7;
-            border: 1px solid #fcd34d;
-            color: #78350f;
-            font-size: 11px;
-            font-weight: 500;
-            padding: 2px 8px;
-            border-radius: 10px;
-        }
         .slider-row {
             display: flex;
             gap: 14px;
@@ -410,66 +330,6 @@
         ✅ At 0.50% company penetration you cover costs
     </div>
 
-    <!-- === REGIONAL SAM === -->
-    <div class="sam-section">
-        <div class="sam-heading">
-            📍 Regional SAM — Hamburg &amp; Metropolregion
-            <span class="badge-green">Goldilocks filter</span>
-        </div>
-        <div class="sam-sub">
-            Companies large enough for budget &amp; complexity, small enough to lack dedicated tooling.
-            Estimate based on ~6.3% national share (Metropolregion HH, 5.3M of 84M), BIBB Datenreport 2024
-            proportions. Adjust the filter to match your read of the market.
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
-            <div class="input-group" style="margin:0">
-                <label>Region companies w/ apprentices <span>📍</span></label>
-                <input type="number" id="samCompanies" value="25400" step="500" />
-                <div class="inline-hint">~6.3% of national TAM · editable</div>
-            </div>
-            <div class="input-group" style="margin:0">
-                <label>Goldilocks filter <span>%</span></label>
-                <input type="number" id="samFilter" value="55" step="5" min="1" max="100" />
-                <div class="inline-hint">% not yet equipped with HR-tech</div>
-            </div>
-        </div>
-
-        <div class="sam-stats">
-            <div class="sam-stat">
-                <div class="label">Regional SAM</div>
-                <div class="value" id="samTotal">25,400</div>
-            </div>
-            <div class="sam-stat">
-                <div class="label">Goldilocks TAM</div>
-                <div class="value" id="samGoldilocks">13,970</div>
-            </div>
-            <div class="sam-stat">
-                <div class="label">Break-even at regional SAM</div>
-                <div class="value" id="samBreakeven">0.12%</div>
-            </div>
-            <div class="sam-stat">
-                <div class="label">ARR at 1% regional penetration</div>
-                <div class="value" id="samArr1pct">€45,720</div>
-            </div>
-            <div class="sam-stat full" style="background:#eef2ff;border-color:#c7d2fe">
-                <div class="label" style="color:#4338ca">ARR at slider% of Goldilocks</div>
-                <div class="value" style="font-size:18px;color:#1e1b4b" id="samArrSlider">€37,638</div>
-            </div>
-        </div>
-
-        <div class="goldilocks-box">
-            <strong>Goldilocks profile for this region:</strong> 10–200 employees, active apprenticeship program,
-            no dedicated HR-software or Ausbildungsmanagement tooling. Still on Excel / paper Berichtsheft.
-            <div class="goldilocks-tags">
-                <span>🔧 Handwerk (~35%)</span>
-                <span>🛒 Einzelhandel/Handel (~25%)</span>
-                <span>🏥 Gesundheit/Dental (~15%)</span>
-                <span>🏭 Industrie/Logistik (~15%)</span>
-                <span>🏨 Gastro/Hotel (~10%)</span>
-            </div>
-        </div>
-    </div>
 </div>
 
 <script>
@@ -506,15 +366,7 @@
         const arrPctLabel = document.getElementById('arrPctLabel');
         const breakevenNote = document.getElementById('breakevenNote');
 
-        const samCompaniesInput = document.getElementById('samCompanies');
-        const samFilterInput = document.getElementById('samFilter');
-        const samTotal = document.getElementById('samTotal');
-        const samGoldilocks = document.getElementById('samGoldilocks');
-        const samBreakeven = document.getElementById('samBreakeven');
-        const samArr1pct = document.getElementById('samArr1pct');
-        const samArrSlider = document.getElementById('samArrSlider');
-
-        const pricePeriodLabel = document.getElementById('pricePeriodLabel');
+const pricePeriodLabel = document.getElementById('pricePeriodLabel');
         const devPeriodLabel = document.getElementById('devPeriodLabel');
         const maintPeriodLabel = document.getElementById('maintPeriodLabel');
 
@@ -588,22 +440,6 @@
             // ARR always annual: base monthly price × 12 × slider companies
             const arr = sliderCompanyCount * pricePerCompany * 12;
 
-            // SAM computation (always monthly-base for break-even, ARR annual)
-            const samCo = parseFloat(samCompaniesInput.value) || 0;
-            const samPct = (parseFloat(samFilterInput.value) || 0) / 100;
-            const goldilocksCo = samCo * samPct;
-            const monthlyCostBase = dev + maint; // always monthly regardless of toggle
-            const samBreakevenPct = goldilocksCo > 0 && pricePerCompany > 0
-                ? (monthlyCostBase / (goldilocksCo * pricePerCompany)) * 100
-                : 0;
-            const samArr1pctVal = goldilocksCo * 0.01 * pricePerCompany * 12;
-            const samArrSliderVal = goldilocksCo * (sliderPct / 100) * pricePerCompany * 12;
-
-            samTotal.textContent = fmt(samCo);
-            samGoldilocks.textContent = fmt(goldilocksCo);
-            samBreakeven.textContent = samBreakevenPct.toFixed(2) + '%';
-            samArr1pct.innerHTML = fmtCurrency(samArr1pctVal) + ' <span style="font-size:11px;color:#15803d">/ year</span>';
-            samArrSlider.innerHTML = fmtCurrency(samArrSliderVal) + ' <span style="font-size:11px;color:#4338ca">/ year</span>';
 
             // ---- UPDATE UI ----
 
@@ -676,9 +512,7 @@
             pricePerCompanyInput,
             devInput,
             maintInput,
-            penSlider,
-            samCompaniesInput,
-            samFilterInput
+            penSlider
         ];
         inputs.forEach(el => {
             el.addEventListener('input', compute);
