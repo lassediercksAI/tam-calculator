@@ -337,11 +337,11 @@
 
     <div class="divider"></div>
 
-    <!-- ---- PRICING (per company) ---- -->
+    <!-- ---- PRICING (per apprentice) ---- -->
     <div class="input-group">
-        <label>Price <strong>per company</strong> <span id="pricePeriodLabel">/ month</span></label>
-        <input type="number" id="pricePerCompanyInput" value="15" step="1" min="1" />
-        <div class="inline-hint">€5/apprentice × 3 apprentices = <strong id="priceHint">€15</strong> / company</div>
+        <label>Price <strong>per apprentice</strong> <span id="pricePeriodLabel">/ month</span></label>
+        <input type="number" id="pricePerCompanyInput" value="5" step="0.5" min="0.5" />
+        <div class="inline-hint">€<span id="priceHintUnit">5</span>/apprentice × <span id="priceHintAvg">3</span> avg = <strong id="priceHint">€15</strong> / company</div>
     </div>
 
     <!-- ---- COSTS ---- -->
@@ -478,6 +478,8 @@
         const displayAvg = document.getElementById('displayAvg');
         const displayTotalApps = document.getElementById('displayTotalApps');
         const priceHint = document.getElementById('priceHint');
+        const priceHintUnit = document.getElementById('priceHintUnit');
+        const priceHintAvg = document.getElementById('priceHintAvg');
         const sliderCompanies = document.getElementById('sliderCompanies');
         const sliderApprentices = document.getElementById('sliderApprentices');
         const sliderPctLabel = document.getElementById('sliderPctLabel');
@@ -530,7 +532,8 @@
             // 1. Read inputs
             let companies = parseFloat(companiesInput.value) || 0;
             let avgPerCompany = parseFloat(avgPerCompanyInput.value) || 0;
-            let pricePerCompany = parseFloat(pricePerCompanyInput.value) || 0;
+            let pricePerApprentice = parseFloat(pricePerCompanyInput.value) || 0;
+            let pricePerCompany = pricePerApprentice * avgPerCompany;
             let dev = parseFloat(devInput.value) || 0;
             let maint = parseFloat(maintInput.value) || 0;
             let sliderPct = parseFloat(penSlider.value) || 0;
@@ -609,6 +612,8 @@
             displayCompanies.textContent = fmt(companies);
             displayAvg.textContent = avgPerCompany.toFixed(1);
             displayTotalApps.textContent = fmt(totalApprentices);
+            priceHintUnit.textContent = (pricePerApprentice * mult).toFixed(2);
+            priceHintAvg.textContent = avgPerCompany.toFixed(1);
             priceHint.textContent = `€${(pricePerCompany * mult).toFixed(2)}`;
 
             // Slider labels
